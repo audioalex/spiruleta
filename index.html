@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiral Waver: Impulso al Talento Local en Suba</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #333;
+        }
+       .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 40vh;
+        }
+        @media (min-width: 768px) {
+           .chart-container {
+                max-height: 400px;
+            }
+        }
+       .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #0d9488;
+        }
+       .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #0d9488;
+            border: 4px solid #FDFBF8;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-teal-700">Spiral Waver</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#vision" class="text-gray-600 hover:text-teal-600 transition">Visión</a>
+                <a href="#pilares" class="text-gray-600 hover:text-teal-600 transition">Pilares</a>
+                <a href="#impacto" class="text-gray-600 hover:text-teal-600 transition">Impacto</a>
+                <a href="#cronograma" class="text-gray-600 hover:text-teal-600 transition">Cronograma</a>
+            </div>
+            <a href="#contacto" class="hidden md:block bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition">Colabora</a>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-2">
+            <a href="#vision" class="block text-gray-600 hover:text-teal-600 transition">Visión</a>
+            <a href="#pilares" class="block text-gray-600 hover:text-teal-600 transition">Pilares</a>
+            <a href="#impacto" class="block text-gray-600 hover:text-teal-600 transition">Impacto</a>
+            <a href="#cronograma" class="block text-gray-600 hover:text-teal-600 transition">Cronograma</a>
+            <a href="#contacto" class="block bg-teal-600 text-white px-4 py-2 rounded-lg text-center hover:bg-teal-700 transition mt-2">Colabora</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-black text-gray-800 leading-tight">
+                    Spiral Waver:
+                    <span class="text-teal-600">Impulso al Talento</span> Local en Suba
+                </h1>
+                <p class="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                    Un proyecto para revolucionar la escena artística de Suba, fusionando el arte del movimiento con tecnología de vanguardia para crear oportunidades y visibilidad sin precedentes.
+                </p>
+                <a href="#vision" class="mt-8 inline-block bg-teal-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-teal-700 transition transform hover:scale-105">
+                    Explora el Proyecto
+                </a>
+            </div>
+        </section>
+
+        <section id="vision" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Nuestra Visión</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Consolidar una plataforma digital y un laboratorio creativo que sirva como catalizador para artistas circenses y de movimiento, conectándolos con el futuro de la producción audiovisual y el mercado laboral.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-teal-700 mb-4">¿En qué consiste?</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Vamos a potenciar la plataforma web de Spiral Waver para catalogar, producir y enseñar arte. Mediante grabaciones profesionales en lugares icónicos de Suba, fusionaremos el talento de artistas de movimiento y DJs con producción de alta tecnología: drones, edición con IA, vestuarios y utilería creados con diseño IA e impresión 3D. El objetivo es crear un portafolio digital de alto impacto que impulse la carrera de los artistas y genere nuevas oportunidades laborales.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-teal-700 mb-4">Innovación y Colaboración</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            La innovación radica en la amalgama de arte, tecnología y comunidad. Crearemos un laboratorio creativo para experimentar con IA y fabricación digital. Además, articularemos alianzas estratégicas con empresarios locales, quienes podrán promover sus marcas durante las jornadas de grabación a cambio de visibilidad, generando un ecosistema cultural y económico autosostenible en la localidad de Suba.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pilares" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Pilares Estratégicos</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">El proyecto se sostiene sobre cinco pilares fundamentales que garantizan su éxito y sostenibilidad.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="p-8 border border-gray-200 rounded-xl hover:shadow-xl hover:border-teal-500 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-teal-700 mb-3">1. Producción Audiovisual de Vanguardia</h3>
+                        <p class="text-gray-600">Grabaciones de artistas con múltiples cámaras, drones y en locaciones emblemáticas de Suba para crear contenido visual de alto impacto.</p>
+                    </div>
+                    <div class="p-8 border border-gray-200 rounded-xl hover:shadow-xl hover:border-teal-500 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-teal-700 mb-3">2. Laboratorio Creativo y Tecnológico</h3>
+                        <p class="text-gray-600">Uso de IA para diseño de vestuario, edición de video (fondos y efectos) e impresión 3D para utilería y escenografía modular.</p>
+                    </div>
+                    <div class="p-8 border border-gray-200 rounded-xl hover:shadow-xl hover:border-teal-500 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-teal-700 mb-3">3. Plataforma Digital Optimizada</h3>
+                        <p class="text-gray-600">Mejora de la página web existente para que funcione como un catálogo profesional de artistas y un centro de aprendizaje.</p>
+                    </div>
+                    <div class="p-8 border border-gray-200 rounded-xl hover:shadow-xl hover:border-teal-500 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-teal-700 mb-3">4. Alianzas con el Sector Privado</h3>
+                        <p class="text-gray-600">Vinculación de empresarios locales a las jornadas de grabación, creando sinergias que generan oportunidades y visibilidad mutua.</p>
+                    </div>
+                    <div class="p-8 border border-gray-200 rounded-xl hover:shadow-xl hover:border-teal-500 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-teal-700 mb-3">5. Capacitación y Comunidad Artística</h3>
+                        <p class="text-gray-600">Formación a los artistas en gestión digital y marketing para que puedan autogestionar y promocionar su talento de manera efectiva.</p>
+                    </div>
+                     <div class="p-8 border border-gray-200 rounded-xl hover:shadow-xl hover:border-teal-500 transition-all duration-300">
+                        <h3 class="text-xl font-bold text-teal-700 mb-3">6. Fusión Artística</h3>
+                        <p class="text-gray-600">Creación de una amalgama única entre artistas de movimiento, circo y la escena de la música electrónica (DJs).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impresion-3d-avanzada" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Impresión 3D: Creación de Utilería con Narración y Luces</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">La impresión 3D es más que un proceso de fabricación; es una herramienta para contar historias.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-teal-700 mb-4">Utilería que Cobra Vida</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            La impresión 3D permite la creación de utilería y escenografía con un "nivel de detalle increíble y adaptado" a las necesidades del proyecto.[5] Esto incluye elementos como "muros, ruinas, puertas, estanterías, cofres, barriles y antorchas".[5] Nuestro enfoque va un paso más allá al integrar elementos de iluminación LED directamente en la utilería impresa en 3D, lo que "aumenta el valor agregado" de cada pieza.[6, 7] Empresas en Bogotá ya ofrecen servicios de creación de recordatorios con iluminación LED [1], lo que demuestra la viabilidad de la tecnología.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-teal-700 mb-4">Integración y Narración</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Cada utilería será un elemento clave de la narrativa del video. El "diseño escénico es el arte y la práctica de crear el entorno físico" que "respalde la historia y la visión".[8] La postproducción, al igual que en la fotografía, permitirá manipular la luz y las sombras para lograr una composición "coherente y atractiva".[9] Se pueden crear ambientes luminosos y dinámicos que reflejen el ánimo de la pieza musical o la actuación.[10] La utilería será un personaje más en la escena, creado a partir de la "escritura creativa y elementos creados con IA" (`User Query`).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="estrategia-difusion" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Estrategia de Difusión y Alianzas con Medios</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Las grabaciones en lugares concurridos son una poderosa herramienta de promoción cruzada que amplifica el impacto del proyecto.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-teal-700 mb-4">El Rodaje como Publicidad</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Filmar en "lugares emblemáticos y concurridos en horarios concurridos en la localidad de Suba" (`User Query`) transforma cada jornada de grabación en un evento público por sí mismo. Esto sirve como una activación de marca, generando una experiencia que atrae a la audiencia y crea visibilidad para los artistas y las marcas aliadas.[11] Los asistentes tomarán fotos y videos para compartirlos en sus redes sociales, lo que a su vez creará una conexión tangible y memorable entre el proyecto, los artistas y la comunidad.[11]
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-teal-700 mb-4">Contacto con Medios Relevantes</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Para maximizar el impacto de estas jornadas, se contactará a medios de comunicación comunitarios y locales relevantes en Suba. Se ha identificado a medios como <span class="font-bold">Suba Al Aire</span>, una emisora comunitaria que promueve la cultura y la participación ciudadana [12], y el <span class="font-bold">Periódico Pauta</span>, que cubre noticias locales y eventos culturales de la localidad.[13] También se buscará la difusión en medios distritales como <span class="font-bold">Capital Sistema de Comunicación Pública</span>.[14] Para facilitar esta comunicación, se creará un <span class="font-bold">Dossier de Prensa</span> del proyecto que incluirá la declaración artística, los logros, enlaces a videos y fotos de alta resolución, y una sección de estadísticas de audiencia.[15, 16]
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ecosistema" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">El Ecosistema Creativo</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Así es como conectamos cada parte del proyecto para generar un ciclo de valor en la localidad.</p>
+                </div>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 text-center">
+                    <div class="p-4 bg-white rounded-lg shadow-md w-48">
+                        <h4 class="font-bold">Artistas</h4>
+                        <p class="text-sm text-gray-500">Talento Local</p>
+                    </div>
+                    <div class="text-2xl font-bold text-teal-600">→</div>
+                    <div class="p-4 bg-white rounded-lg shadow-md w-48">
+                        <h4 class="font-bold">Tecnología</h4>
+                        <p class="text-sm text-gray-500">IA, 3D, Drones</p>
+                    </div>
+                    <div class="text-2xl font-bold text-teal-600">→</div>
+                     <div class="p-4 bg-white rounded-lg shadow-md w-48">
+                        <h4 class="font-bold">Plataforma</h4>
+                        <p class="text-sm text-gray-500">Visibilidad Digital</p>
+                    </div>
+                    <div class="text-2xl font-bold text-teal-600">→</div>
+                    <div class="p-4 bg-white rounded-lg shadow-md w-48">
+                        <h4 class="font-bold">Empresarios</h4>
+                        <p class="text-sm text-gray-500">Oportunidades</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impacto" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Impacto Proyectado</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Medimos nuestro éxito en el crecimiento de nuestra comunidad y las oportunidades que creamos.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="grid grid-cols-2 gap-8 text-center">
+                            <div class="bg-teal-50/50 p-6 rounded-lg">
+                                <div id="stat-artistas" class="stat-number">0</div>
+                                <p class="text-gray-600 font-semibold">Artistas Beneficiados</p>
+                            </div>
+                            <div class="bg-teal-50/50 p-6 rounded-lg">
+                                <div id="stat-videos" class="stat-number">0</div>
+                                <p class="text-gray-600 font-semibold">Videos Producidos</p>
+                            </div>
+                            <div class="bg-teal-50/50 p-6 rounded-lg">
+                                <div id="stat-alianzas" class="stat-number">0</div>
+                                <p class="text-gray-600 font-semibold">Alianzas Creadas</p>
+                            </div>
+                            <div class="bg-teal-50/50 p-6 rounded-lg">
+                                <div id="stat-eventos" class="stat-number">0</div>
+                                <p class="text-gray-600 font-semibold">Jornadas de Grabación</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-center mb-4 text-gray-800">Distribución de Recursos</h3>
+                         <div class="chart-container">
+                            <canvas id="budgetChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cronograma" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Cronograma del Proyecto</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Un plan de acción claro para materializar nuestra visión en los próximos meses.</p>
+                </div>
+                <div class="relative max-w-2xl mx-auto">
+                    <div class="border-l-2 border-teal-500 absolute h-full left-0 top-0"></div>
+                    <div class="space-y-12 pl-8">
+                        <div class="timeline-item relative">
+                            <h4 class="font-bold text-xl text-teal-700">Fase 1: Planificación y Convocatoria (Mes 1-2)</h4>
+                            <p class="text-gray-600 mt-2">Definición de temáticas, curaduría y selección de los primeros artistas y empresarios. Desarrollo y optimización de la plataforma web.</p>
+                        </div>
+                        <div class="timeline-item relative">
+                            <h4 class="font-bold text-xl text-teal-700">Fase 2: Laboratorio y Producción (Mes 3-4)</h4>
+                            <p class="text-gray-600 mt-2">Diseño de vestuario y utilería con IA e impresión 3D. Realización de las jornadas de grabación en locaciones de Suba.</p>
+                        </div>
+                        <div class="timeline-item relative">
+                            <h4 class="font-bold text-xl text-teal-700">Fase 3: Post-Producción y Capacitación (Mes 5)</h4>
+                            <p class="text-gray-600 mt-2">Edición de videos con IA, musicalización. Inicio de los talleres de capacitación en marketing digital para los artistas participantes.</p>
+                        </div>
+                        <div class="timeline-item relative">
+                            <h4 class="font-bold text-xl text-teal-700">Fase 4: Lanzamiento y Difusión (Mes 6)</h4>
+                            <p class="text-gray-600 mt-2">Estreno de los videos en la plataforma Spiral Waver. Campaña de marketing digital para maximizar el alcance y visibilidad del talento local.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="py-20 bg-teal-700 text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold">Únete al Movimiento</h2>
+                <p class="mt-4 max-w-2xl mx-auto">
+                    Si eres un artista, un empresario con visión, o simplemente crees en el poder de la cultura para transformar comunidades, queremos saber de ti.
+                </p>
+                <a href="mailto:contacto@spiralwaver.com" class="mt-8 inline-block bg-white text-teal-700 px-8 py-4 rounded-lg text-lg font-bold hover:bg-gray-100 transition">
+                    Contáctanos
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Spiral Waver. Un proyecto para los Presupuestos Participativos de Suba.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const navLinks = document.querySelectorAll('#mobile-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            const budgetData = {
+                labels:,
+                datasets:,
+                    backgroundColor: [
+                        '#0f766e',
+                        '#0d9488',
+                        '#14b8a6',
+                        '#5eead4',
+                    ],
+                    borderColor: '#FDFBF8',
+                    borderWidth: 4,
+                    hoverOffset: 4
+                }]
+            };
+
+            const budgetConfig = {
+                type: 'doughnut',
+                data: budgetData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                             labels: {
+                                color: '#333'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label |
+
+| '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed!== null) {
+                                        label += context.parsed + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%',
+                }
+            };
+
+            const budgetChartCtx = document.getElementById('budgetChart').getContext('2d');
+            new Chart(budgetChartCtx, budgetConfig);
+
+            function animateStat(element, target) {
+                let current = 0;
+                const step = target / 100; 
+                const interval = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        element.textContent = target.toString();
+                        clearInterval(interval);
+                    } else {
+                        element.textContent = Math.ceil(current).toString();
+                    }
+                }, 20);
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const statArtistas = document.getElementById('stat-artistas');
+                        const statVideos = document.getElementById('stat-videos');
+                        const statAlianzas = document.getElementById('stat-alianzas');
+                        const statEventos = document.getElementById('stat-eventos');
+                        
+                        animateStat(statArtistas, 50);
+                        animateStat(statVideos, 30);
+                        animateStat(statAlianzas, 20);
+                        animateStat(statEventos, 10);
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            const statsSection = document.getElementById('impacto');
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+        });
+    </script>
+</body>
+</html>
